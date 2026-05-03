@@ -1,9 +1,13 @@
 {
   "recommendations": [
     "yzhang.markdown-all-in-one",
+    "bierner.markdown-mermaid",
     "redhat.vscode-yaml",
-    "ms-azuretools.vscode-docker",
     "github.vscode-github-actions",
-    "bierner.markdown-mermaid"
+    "eamodio.gitlens",
+    "streetsidesoftware.code-spell-checker",
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.remote-wsl",
+    "ms-vscode.live-server"
   ]
 }

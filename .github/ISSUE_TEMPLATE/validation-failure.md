@@ -4,4 +4,26 @@ labels: validation, blocked, agent-task
 ---
 
 ## What failed
-## Evidence
+
+<!-- Which script or check? -->
+- Script:
+- Stage:
+
+## Error output
+
+```
+paste here
+```
+
+## Root cause (if known)
+
+## Fix attempted
+
+- [ ] Yes — describe:
+- [ ] No
+
+## Status
+
+- [ ] Blocked
+- [ ] In progress
+- [ ] Resolved

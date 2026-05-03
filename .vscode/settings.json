@@ -1,3 +1,29 @@
 {
-  "markdown.validate.enabled": true
+  "markdown.validate.enabled": true,
+  "editor.rulers": [100],
+  "editor.wordWrap": "on",
+  "editor.formatOnSave": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.associations": {
+    "*.md": "markdown"
+  },
+  "yaml.schemas": {
+    "./reports/schemas/validation-report.schema.json": [
+      "reports/**/*.json"
+    ]
+  },
+  "search.exclude": {
+    "**/.git": true
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+    "editor.wordWrap": "on"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  }
 }
