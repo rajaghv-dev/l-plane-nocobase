@@ -1,0 +1,8 @@
+name: Validate Stage
+on: [pull_request, workflow_dispatch]
+jobs:
+  validate-stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ -x scripts/validate-stage.sh ]; then scripts/validate-stage.sh; else echo skip; fi

@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Validate current stage",
+      "type": "shell",
+      "command": "bash scripts/validate-stage.sh",
+      "problemMatcher": []
+    }
+  ]
+}
