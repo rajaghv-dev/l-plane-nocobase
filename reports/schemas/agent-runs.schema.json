@@ -1,12 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-repo.local/schemas/agent-runs.schema.json",
+  "title": "AgentRun",
   "type": "object",
+  "required": ["event_id", "event_type", "correlation_id", "actor", "agent", "status", "timestamp"],
   "properties": {
-    "agent": {
-      "type": "string"
+    "event_id": { "type": "string", "description": "ULID/UUID" },
+    "event_type": {
+      "type": "string",
+      "enum": ["agent_run_started", "agent_run_completed", "agent_run_failed", "agent_run_repair_requested"]
     },
-    "status": {
-      "type": "string"
-    }
-  }
+    "category": { "const": "agent_run" },
+    "correlation_id": { "type": "string" },
+    "actor": { "type": "string", "description": "user | agent:<model> | system" },
+    "agent": { "type": "string", "description": "claude | opencode | codex | other" },
+    "framework": { "type": "string", "enum": ["plane", "nocobase", "integration"] },
+    "stage": { "type": "integer", "minimum": 0, "maximum": 17 },
+    "domain": { "type": "string" },
+    "status": { "type": "string", "enum": ["started", "success", "failure", "repair_requested"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "tokens_in": { "type": "integer", "minimum": 0 },
+    "tokens_out": { "type": "integer", "minimum": 0 },
+    "plane_issue_id": { "type": "string" },
+    "git_commit_sha": { "type": "string" },
+    "failure_reason": { "type": "string" },
+    "attributes": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
 }

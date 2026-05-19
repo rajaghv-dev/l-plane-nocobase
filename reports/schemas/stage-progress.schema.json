@@ -1,12 +1,27 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-repo.local/schemas/stage-progress.schema.json",
+  "title": "StageProgress",
   "type": "object",
+  "required": ["event_id", "event_type", "correlation_id", "stage", "status", "timestamp"],
   "properties": {
-    "stage": {
-      "type": "integer"
+    "event_id": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": ["stage_started", "stage_completed", "stage_blocked"]
     },
-    "status": {
-      "type": "string"
-    }
-  }
+    "category": { "const": "learning" },
+    "correlation_id": { "type": "string" },
+    "actor": { "type": "string" },
+    "stage": { "type": "integer", "minimum": 0, "maximum": 17 },
+    "stage_name": { "type": "string" },
+    "status": { "type": "string", "enum": ["not-started", "in-progress", "completed", "blocked"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "completed_at": { "type": "string", "format": "date-time" },
+    "blocker_reason": { "type": "string" },
+    "validation_count": { "type": "integer", "minimum": 0 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "attributes": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
 }

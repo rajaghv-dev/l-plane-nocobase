@@ -1,0 +1,16 @@
+{
+  "event": "issue.created",
+  "workspace_slug": "lrn-plane-nocobase",
+  "project_id": "00000000-0000-0000-0000-000000000001",
+  "issue": {
+    "id": "00000000-0000-0000-0000-000000000123",
+    "sequence_id": 123,
+    "name": "Wire Plane → NocoBase relay",
+    "state": "Backlog",
+    "priority": "medium",
+    "labels": ["kind/agent-task", "stage/08", "domain/office"],
+    "assignees": [],
+    "created_at": "2026-05-19T14:00:00Z"
+  },
+  "correlation_id": "LRN-123"
+}

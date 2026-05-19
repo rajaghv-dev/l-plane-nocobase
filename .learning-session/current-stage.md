@@ -1,7 +1,11 @@
 # Current Stage
 
-Stage: 1
+Stage: 17
 Status: completed
-Completed: 2026-05-03
+Completed: 2026-05-19
 
-Next: Stage 2 — Visual Dashboards, Reports, and Telemetry Integration (requires permission)
+Next: none — full kit (Stages 0–17) complete. Suggested follow-up:
+- Commit & push.
+- Run `practice/plane/beginner/01..02` against a real Plane workspace.
+- Run `practice/nocobase/beginner/07` locally.
+- Begin end-to-end agent-driven loop.

@@ -1,15 +1,39 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-repo.local/schemas/workflow-events.schema.json",
+  "title": "WorkflowEvent",
   "type": "object",
+  "required": ["event_id", "event_type", "correlation_id", "timestamp"],
   "properties": {
+    "event_id": { "type": "string" },
     "event_type": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "workflow_step_executed",
+        "workflow_run_completed",
+        "workflow_run_failed",
+        "ui_decision",
+        "approval_requested",
+        "approval_granted",
+        "approval_denied",
+        "approval_timed_out",
+        "audit_event"
+      ]
     },
-    "framework": {
-      "type": "string"
-    },
-    "correlation_id": {
-      "type": "string"
-    }
-  }
+    "category": { "type": "string", "enum": ["workflow", "approval", "audit", "ui_decision"] },
+    "correlation_id": { "type": "string" },
+    "actor": { "type": "string" },
+    "framework": { "type": "string", "enum": ["plane", "nocobase", "integration"] },
+    "workflow": { "type": "string" },
+    "step": { "type": "string" },
+    "status": { "type": "string", "enum": ["success", "failure", "pending"] },
+    "role": { "type": "string" },
+    "approver": { "type": "string" },
+    "decision": { "type": "string", "enum": ["granted", "denied", "timed_out"] },
+    "audit_category": { "type": "string" },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "attributes": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
 }

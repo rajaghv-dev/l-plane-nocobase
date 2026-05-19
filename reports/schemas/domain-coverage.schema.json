@@ -1,12 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-repo.local/schemas/domain-coverage.schema.json",
+  "title": "DomainCoverage",
   "type": "object",
+  "required": ["framework", "domain", "artifact", "level"],
   "properties": {
-    "framework": {
-      "type": "string"
-    },
+    "framework": { "type": "string", "enum": ["plane", "nocobase", "integration"] },
     "domain": {
-      "type": "string"
-    }
-  }
+      "type": "string",
+      "enum": [
+        "office",
+        "compliance",
+        "legal-safe",
+        "finance-safe",
+        "medical-safe",
+        "pharma-safe",
+        "agent-operations",
+        "software-delivery",
+        "project-tracking"
+      ]
+    },
+    "artifact": { "type": "string", "enum": ["lesson", "practice", "example", "ontology"] },
+    "artifact_path": { "type": "string" },
+    "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+    "safe_domain": { "type": "boolean" },
+    "validated": { "type": "boolean" },
+    "stage": { "type": "integer", "minimum": 0, "maximum": 17 },
+    "telemetry_referenced": { "type": "boolean" },
+    "agent_angle_present": { "type": "boolean" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "attributes": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
 }

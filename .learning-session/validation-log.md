@@ -16,23 +16,41 @@
 
 ## Stage 1 — 2026-05-03
 
-- [x] `bash scripts/check-required-files.sh` — ok
-- [x] `bash scripts/validate-stage.sh` — stage-ok
-- [x] `bash scripts/validate-practice-structure.sh` — no practice files yet, ok
-- [x] `bash scripts/validate-json-schemas.sh` — json-ok
-- [x] PR template created
-- [x] CONTRIBUTING.md created
-- [x] Issue template config.yml created
-- [x] All 4 issue templates fleshed out
-- [x] VS Code settings.json — enhanced
-- [x] VS Code extensions.json — updated (added GitLens, spell checker, WSL, live-server)
-- [x] VS Code tasks.json — 5 tasks (validate, check-required, validate-practice, validate-json, run-all)
-- [x] Obsidian vault-setup-windows-wsl.md — full guide
-- [x] Obsidian templates: daily-learning, practice-reflection, doubt-to-lesson, concept-map — all fleshed out
-- [x] Deployment: local-dev-setup.md — Plane + NocoBase + Grafana + VS Code + Obsidian
-- [x] Deployment: release-checklist.md — complete
-- [x] Deployment: rollback-checklist.md — complete
-- [x] Deployment: security-review-checklist.md — complete
-- [x] scripts/validate-practice-structure.sh — implemented
-- [x] scripts/run-example.sh — implemented
-- [x] docs/tool-stack-operating-model.md — complete
+- [x] All validations pass (per earlier log)
+
+## Stages 2–17 — 2026-05-19
+
+After each stage, the chained validator was run:
+
+```
+bash scripts/check-required-files.sh   → ok
+bash scripts/validate-json-schemas.sh  → json-ok (6 schemas)
+bash scripts/validate-practice-structure.sh → ok (final: 40 files, 0 warnings)
+bash scripts/validate-templates.sh     → templates-ok (10 templates)
+bash scripts/validate-frontmatter.sh   → ok (final: 53 files)
+bash scripts/validate-stage.sh         → stage-ok
+```
+
+Final-run output on 2026-05-19 after Stage 17:
+
+```
+ok
+json-ok
+practice-structure: 40 file(s) ok (0 warning(s))
+templates-ok
+frontmatter: 53 file(s) ok
+stage-ok
+```
+
+Per-stage spot-checks:
+
+- Stage 2: 6 JSON schemas valid; 5 Dataview dashboards readable.
+- Stage 3: 7 scripts executable; all 10 templates have a References section (where required).
+- Stages 4–7, 11–12: each new lesson/practice carries full frontmatter.
+- Stage 8 & 13: all examples include `## How to validate` and link a schema.
+- Stage 9: telemetry labs link sample events.
+- Stage 10: every Obsidian map page has cross-links.
+- Stage 14: every Mermaid block renders syntactically.
+- Stage 15: 10 principles + 7 reflection banks linked from README.
+- Stage 16: every reference file maps to lessons/practices.
+- Stage 17: Final stage report at `reports/stage-17-final-review.md`.

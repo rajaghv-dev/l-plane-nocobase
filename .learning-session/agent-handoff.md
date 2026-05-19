@@ -1,24 +1,37 @@
 # Agent Handoff
 
-Work only on current stage.
+Work only on current stage. (Currently: none — kit complete.)
 
-## Last completed: Stage 1 — Tooling Control Plane Foundation (2026-05-03)
+## Last completed: Stage 17 — Final Quality Review (2026-05-19)
 
-**What was done:**
-- Git/GitHub: PR template, CONTRIBUTING.md, issue template config, all 4 issue templates fleshed out
-- VS Code: settings.json enhanced, extensions.json updated, tasks.json — 5 tasks
-- Obsidian: vault-setup-windows-wsl.md complete, all 4 templates fleshed out (daily-learning, practice-reflection, doubt-to-lesson, concept-map)
-- Deployment: all 4 checklists complete (local-dev-setup, release, rollback, security-review)
-- Scripts: validate-practice-structure.sh implemented, run-example.sh implemented
-- Docs: tool-stack-operating-model.md complete
-- All validations pass
+**Kit status:** All 18 stages (0–17) completed.
 
-**Next stage:** Stage 2 — Visual Dashboards, Reports, and Telemetry Integration
-**Requires permission:** Yes — ask user before starting Stage 2.
+**What landed in this session:** Stages 2–17 (Stages 0–1 were completed earlier on 2026-05-03).
 
-**Rules reminder:**
-- Work only on current stage
-- Tooling before lessons
-- Validate before declaring completion
-- Update .learning-session/ after each stage
-- Stop after stage report
+**Validations:** all green.
+
+```
+bash scripts/validate-stage.sh
+ok
+json-ok
+practice-structure: 40 file(s) ok (0 warning(s))
+templates-ok
+frontmatter: 53 file(s) ok
+stage-ok
+```
+
+**Next:** No further staged work. Suggested follow-ups:
+
+1. `git add -A && git commit` (commit message in `reports/stage-17-final-review.md`).
+2. Stand up real Plane + NocoBase environments per `practice/plane/beginner/01..02` and `practice/nocobase/beginner/07`.
+3. Run an end-to-end agent loop using `examples/integrations/`.
+4. Open Grafana + Loki + Tempo and seed dashboards using `telemetry/examples/sample-events.jsonl`.
+
+**Rules reminder (still in force for future stages or new agents):**
+
+- Work only on current stage.
+- Tooling before lessons (already done — keep it that way).
+- Validate before declaring completion.
+- Update `.learning-session/` after each stage.
+- Stop after stage report.
+- Ask permission before next stage.

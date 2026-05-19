@@ -1,15 +1,39 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learning-repo.local/schemas/validation-report.schema.json",
+  "title": "ValidationReport",
   "type": "object",
+  "required": ["event_id", "event_type", "correlation_id", "stage", "status", "timestamp"],
   "properties": {
-    "stage": {
-      "type": "integer"
+    "event_id": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": ["validation_passed", "validation_failed", "repair_event"]
     },
-    "framework": {
-      "type": "string"
+    "category": { "const": "validation" },
+    "correlation_id": { "type": "string" },
+    "actor": { "type": "string" },
+    "framework": { "type": "string", "enum": ["plane", "nocobase", "integration"] },
+    "stage": { "type": "integer", "minimum": 0, "maximum": 17 },
+    "status": { "type": "string", "enum": ["passed", "failed", "repaired"] },
+    "script": { "type": "string", "description": "scripts/validate-*.sh that ran" },
+    "duration_seconds": { "type": "number", "minimum": 0 },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "message"],
+        "properties": {
+          "check": { "type": "string" },
+          "message": { "type": "string" },
+          "file": { "type": "string" },
+          "severity": { "type": "string", "enum": ["error", "warning"] }
+        }
+      }
     },
-    "status": {
-      "type": "string"
-    }
-  }
+    "repair_of_event_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "attributes": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": false
 }
